@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "WayPlanner：Django 断点调试（自动启动数据库与前端）",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "program": "${workspaceFolder}/backend/run.py",
+      "args": [],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "env": { "PYTHONUNBUFFERED": "1", "WAYPLANNER_DEBUG": "1" },
+      "subProcess": true,
+      "django": true,
+      "justMyCode": true,
+      "console": "integratedTerminal",
+      "preLaunchTask": "WayPlanner：准备调试环境"
+    },
+    {
+      "name": "WayPlanner：前端浏览器调试（先启动全部）",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/frontend",
+      "sourceMaps": true
+    }
+  ]
+}

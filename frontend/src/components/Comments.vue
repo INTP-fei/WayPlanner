@@ -1,0 +1,15 @@
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useAuth } from '../store'
+import api from '../api'
+import { ElMessage,ElMessageBox } from 'element-plus'
+const props=defineProps({target:String,id:[String,Number],canPost:{default:true},canModerate:{default:false}})
+const auth=useAuth(),rows=ref([]),text=ref(''),parent=ref(null),page=ref(1),count=ref(0),busy=ref(false)
+let timer,inflight=false
+async function load(silent=false){if(inflight)return;inflight=true;try{const data=await api.get('comments/',{params:{[props.target]:props.id,page:page.value},silent});rows.value=data.results;count.value=data.count}catch{}finally{inflight=false}}
+async function submit(){if(!text.value.trim())return ElMessage.warning('请输入内容');busy.value=true;try{await api.post('comments/',{[props.target]:Number(props.id),content:text.value,parent:parent.value?.parent||parent.value?.id||null,reply_to:parent.value?.author||null});text.value='';parent.value=null;page.value=1;await load();auth.refreshUnread()}catch{}finally{busy.value=false}}
+async function remove(id){try{await ElMessageBox.confirm('删除这条评论及其回复？','确认删除');await api.delete(`comments/${id}/`);await load()}catch{}}
+onMounted(()=>{load();if(props.target==='trip')timer=setInterval(()=>{if(!document.hidden)load(true)},5000)})
+onUnmounted(()=>clearInterval(timer))
+</script>
+<template><section class="card"><h3>{{target==='trip'?'Collab · 团队讨论':'旅途中的声音'}} <small>{{count}} 条</small></h3><template v-if="auth.user && canPost"><el-alert v-if="parent" :title="'回复 '+parent.author_name" @close="parent=null"/><el-input v-model="text" type="textarea" :rows="3" maxlength="3000" show-word-limit placeholder="分享你的想法…"/><el-button type="primary" :loading="busy" style="margin-top:12px" @click="submit">{{parent?'发送回复':'发布留言'}}</el-button></template><p v-else class="muted">{{auth.user?'此路书仅成员可讨论':'登录后参与讨论'}}<router-link v-if="!auth.user" to="/login"> · 去登录</router-link></p><div v-for="row in rows" :key="row.id" class="comment"><div class="space-between"><strong>{{row.author_name}}</strong><small>{{new Date(row.created_at).toLocaleString()}}</small></div><p>{{row.content}}</p><div class="actions"><el-button v-if="auth.user && canPost" text size="small" @click="parent=row">回复</el-button><el-button v-if="auth.user && (row.author===auth.user.id || auth.user.role==='admin' || canModerate)" text size="small" type="danger" @click="remove(row.id)">删除</el-button></div><div v-for="reply in row.replies" :key="reply.id" class="reply"><strong>{{reply.author_name}}</strong><small v-if="reply.reply_to_name"> 回复 {{reply.reply_to_name}}</small><p>{{reply.content}}</p><el-button v-if="auth.user && canPost" text size="small" @click="parent=reply">回复</el-button><el-button v-if="auth.user && (reply.author===auth.user.id || auth.user.role==='admin' || canModerate)" text size="small" type="danger" @click="remove(reply.id)">删除</el-button></div></div><el-empty v-if="!rows.length" description="还没有留言" :image-size="55"/><el-pagination v-if="count>12" small layout="prev,pager,next" :total="count" v-model:current-page="page" :page-size="12" @current-change="load()"/></section></template>

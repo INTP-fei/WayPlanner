@@ -1,0 +1,80 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "WayPlanner：数据库",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/start-database.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "wayplanner-mysql",
+        "pattern": { "regexp": "^(.*)\\((\\d+)\\):\\s*(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activeOnStart": true, "beginsPattern": "starting as process", "endsPattern": "ready for connections|WAYPLANNER_MYSQL_READY" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "wayplanner", "clear": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "WayPlanner：后端",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-u", "run.py"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "wayplanner-django",
+        "pattern": { "regexp": "^(.*)\\((\\d+)\\):\\s*(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activeOnStart": true, "beginsPattern": "Performing system checks", "endsPattern": "Starting development server at" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "wayplanner", "clear": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "WayPlanner：前端",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/frontend/node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "wayplanner-vite",
+        "pattern": { "regexp": "^(.*)\\((\\d+)\\):\\s*(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activeOnStart": true, "beginsPattern": "VITE", "endsPattern": "Local:.*127\\.0\\.0\\.1:5173" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "wayplanner", "clear": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "WayPlanner：启动全部",
+      "dependsOrder": "sequence",
+      "dependsOn": ["WayPlanner：后端", "WayPlanner：前端"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "WayPlanner：准备调试环境",
+      "dependsOrder": "sequence",
+      "dependsOn": ["WayPlanner：前端"],
+      "problemMatcher": []
+    },
+    {
+      "label": "WayPlanner：数据库迁移",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["manage.py", "migrate"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "WayPlanner：后端测试",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["manage.py", "test", "core", "--noinput"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}
