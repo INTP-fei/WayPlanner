@@ -49,8 +49,11 @@ npm run dev
 
 ```powershell
 .\.venv\Scripts\python.exe .\backend\manage.py migrate
+.\.venv\Scripts\python.exe .\backend\manage.py loaddata verified_spots
 .\.venv\Scripts\python.exe .\backend\manage.py seed_demo
 ```
+
+`verified_spots` fixture包含当前核验通过的 29 个景点、坐标和封面图片地址；图片地址已存入 fixture，不需要其他人拿到你的高德 Web 服务 Key。地图底图另需在自己的 `.env` 配置 `VITE_AMAP_JS_API_KEY` 和 `VITE_AMAP_SECURITY_CODE`，然后重启前端。新建/导入的景点默认不会公开显示，需先确认图片正确并设置 `image_verified=True`。
 
 seed_demo 可重复执行，不重复创建演示业务记录，不重设已有账号密码。演示账号：`admin`（管理员）、`xiaoqing`、`chenyu`（普通用户）；初始密码在本机 `.env` 的 `DEMO_PASSWORD` 中，密保答案为“杭州”。请自行在编辑器查看该字段，不要将整个 .env 发给他人。修改账号密码后该字段不会同步更新。
 

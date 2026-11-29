@@ -204,3 +204,12 @@ Bad Request: /api/auth/recover/
 [28/Nov/2026 23:32:27] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
 [28/Nov/2026 23:32:32] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
 [28/Nov/2026 23:32:37] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[28/Nov/2026 23:35:12] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+Unauthorized: /api/me/
+[29/Nov/2026 15:19:36] "GET /api/me/ HTTP/1.1" 401 77
+Forbidden: /api/comments/
+[29/Nov/2026 19:06:25] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 403 79
+[29/Nov/2026 19:23:47] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=1 HTTP/1.1" 200 5939
+[29/Nov/2026 19:23:47] "GET /api/stats/ HTTP/1.1" 200 619
+[29/Nov/2026 19:23:55] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=3 HTTP/1.1" 200 2190
+[29/Nov/2026 19:23:57] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=2 HTTP/1.1" 200 5352
