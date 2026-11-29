@@ -213,3 +213,46 @@ Forbidden: /api/comments/
 [29/Nov/2026 19:23:47] "GET /api/stats/ HTTP/1.1" 200 619
 [29/Nov/2026 19:23:55] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=3 HTTP/1.1" 200 2190
 [29/Nov/2026 19:23:57] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=2 HTTP/1.1" 200 5352
+[29/Nov/2026 20:49:15] "GET /api/stats/ HTTP/1.1" 200 619
+[29/Nov/2026 20:49:15] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=1 HTTP/1.1" 200 5939
+Bad Request: /api/auth/login/
+[29/Nov/2026 20:50:12] "POST /api/auth/login/ HTTP/1.1" 400 79
+Bad Request: /api/auth/login/
+[29/Nov/2026 20:50:20] "POST /api/auth/login/ HTTP/1.1" 400 79
+Bad Request: /api/auth/login/
+[29/Nov/2026 20:50:28] "POST /api/auth/login/ HTTP/1.1" 400 79
+[29/Nov/2026 20:50:38] "POST /api/auth/login/ HTTP/1.1" 200 812
+[29/Nov/2026 20:50:38] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:50:38] "GET /api/trips/?page=1&scope=mine&search= HTTP/1.1" 200 1180
+[29/Nov/2026 20:50:59] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:50:59] "GET /api/trips/1/ HTTP/1.1" 200 1156
+[29/Nov/2026 20:50:59] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:04] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:09] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:14] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:19] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:29] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:34] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:39] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:42] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:51:42] "GET /api/notes/?page=1&search= HTTP/1.1" 200 64
+[29/Nov/2026 20:51:45] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:51:46] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:51:46] "GET /api/trips/?page=1&scope=mine&search= HTTP/1.1" 200 1180
+[29/Nov/2026 20:51:49] "GET /api/trips/?page=1&scope=public&search= HTTP/1.1" 200 64
+[29/Nov/2026 20:51:50] "GET /api/trips/?page=1&scope=mine&search= HTTP/1.1" 200 1180
+[29/Nov/2026 20:51:51] "GET /api/notifications/unread-count/ HTTP/1.1" 200 51
+[29/Nov/2026 20:51:51] "GET /api/trips/1/ HTTP/1.1" 200 1156
+[29/Nov/2026 20:51:51] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:51:56] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:01] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:06] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:11] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:16] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:21] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:26] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 20:52:32] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 200 64
+[29/Nov/2026 21:58:19] "GET /api/stats/ HTTP/1.1" 200 619
+[29/Nov/2026 21:58:19] "GET /api/spots/?search=&province=&level=&tags=&ordering=-rating&page=1 HTTP/1.1" 200 5939
+Unauthorized: /api/comments/
+[29/Nov/2026 22:05:36] "GET /api/comments/?trip=1&page=1 HTTP/1.1" 401 77
